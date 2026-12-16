@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
 import { uploads } from "@/lib/storage";
 
-const MAX_BYTES = 5 * 1024 * 1024;
+// Vercel rejects request bodies over 4.5 MB before the route runs.
+const MAX_BYTES = 4 * 1024 * 1024;
 
 export async function POST(request: Request) {
   const { data: session } = await auth.getSession();
@@ -20,7 +21,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ status: "error", message: "Only image uploads are allowed." }, { status: 400 });
     }
     if (file.size > MAX_BYTES) {
-      return NextResponse.json({ status: "error", message: "Image must be 5 MB or smaller." }, { status: 400 });
+      return NextResponse.json({ status: "error", message: "Image must be 4 MB or smaller." }, { status: 400 });
     }
 
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-80) || "upload";
