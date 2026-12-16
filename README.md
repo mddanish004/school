@@ -32,3 +32,12 @@ The Neon project was provisioned through Claimable Neon (`muddy-fire-05799484`) 
 ```bash
 npx neon@latest claim accept muddy-fire-05799484
 ```
+
+## Deploying to Vercel
+
+1. Push the repository to GitHub and import it in Vercel. Next.js is detected automatically; default build settings work.
+2. Add every variable from `.env.example` to the Vercel project (Production, Preview, and Development). Values are the same as `.env.local`, except `NEXT_PUBLIC_NEON_REALTIME_URL` must be the full `wss://...` URL rather than `$NEON_REALTIME_URL`.
+3. If the production database has not been initialised yet, run `npm run db:init` locally with the production `DATABASE_URL`.
+4. After deploying, sign in, then check `/api/health` for Postgres, storage, and realtime status.
+
+The app is serverless-compatible as-is: Neon Postgres uses the HTTP driver, file uploads go to Neon Object Storage, and PDFs are generated in memory. Vercel caps request bodies at 4.5 MB, so logo uploads are limited to 4 MB.
