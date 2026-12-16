@@ -1,0 +1,57 @@
+[
+ {
+  "id": "6af701b9dbc11bc45f3811b1",
+  "class_name": "Play Group",
+  "section": "A",
+  "day": "Monday",
+  "period_number": 1,
+  "start_time": "09:00",
+  "end_time": "09:45",
+  "subject": "English",
+  "teacher": "Poonam kumari"
+ },
+ {
+  "id": "6af704d9dbc11bc45f3811ef",
+  "class_name": "Play Group",
+  "section": "A",
+  "day": "Monday",
+  "period_number": 2,
+  "start_time": "09:50",
+  "end_time": "10:40",
+  "subject": "Mathematics",
+  "teacher": "Sadaf Praveen"
+ },
+ {
+  "id": "6af705b1f9bb04f5b7c5144b",
+  "class_name": "Play Group",
+  "section": "A",
+  "day": "Monday",
+  "period_number": 3,
+  "start_time": "10:40",
+  "end_time": "11:30",
+  "subject": "Hindi",
+  "teacher": "Poonam kumari"
+ },
+ {
+  "id": "6af7070af9bb04f5b7c5144e",
+  "class_name": "Play Group",
+  "section": "A",
+  "day": "Monday",
+  "period_number": 4,
+  "start_time": "12:00",
+  "end_time": "12:50",
+  "subject": "English",
+  "teacher": "SHIVAM KUMAR"
+ },
+ {
+  "id": "6af7075cf9bb04f5b7c5144f",
+  "class_name": "Play Group",
+  "section": "A",
+  "day": "Monday",
+  "period_number": 5,
+  "start_time": "12:50",
+  "end_time": "13:30",
+  "subject": "Hindi",
+  "teacher": "Poonam kumari"
+ }
+]
