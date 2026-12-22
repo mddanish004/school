@@ -1,6 +1,6 @@
 "use client";
 
-import { waLink } from "@/lib/format";
+import { phoneDigits, waLink } from "@/lib/format";
 
 export function showLoading(on: boolean) {
   if (typeof window === "undefined") return;
@@ -74,6 +74,12 @@ export async function sendPdfOnWhatsApp({
   countryCode?: string;
   message: string;
 }): Promise<void> {
+  const isWindows = /Windows/i.test(navigator.userAgent);
+  // Copied before the async fetch so the clipboard call still has user activation.
+  const clip = isWindows && navigator.clipboard
+    ? navigator.clipboard.writeText(message).then(() => true, () => false)
+    : Promise.resolve(false);
+
   let file: File;
   try {
     const res = await fetch(pdfUrl);
@@ -84,7 +90,9 @@ export async function sendPdfOnWhatsApp({
     return;
   }
 
+  // Windows share sheet drops the recipient and message when sharing to WhatsApp Desktop.
   if (
+    !isWindows &&
     typeof navigator.share === "function" &&
     typeof navigator.canShare === "function" &&
     navigator.canShare({ files: [file] })
@@ -97,7 +105,7 @@ export async function sendPdfOnWhatsApp({
     }
   }
 
-  // Desktop browsers cannot attach files to wa.me links, so download the PDF and open the parent's chat.
+  // wa.me cannot attach files, so download the PDF and open the parent's chat.
   const blobUrl = URL.createObjectURL(file);
   const download = document.createElement("a");
   download.href = blobUrl;
@@ -106,6 +114,39 @@ export async function sendPdfOnWhatsApp({
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+
+  if (isWindows) {
+    const digits = phoneDigits(phone, countryCode);
+    const openApp = (url: string) => {
+      const a = document.createElement("a");
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    if (digits) {
+      // WhatsApp Desktop on Windows drops text for new chats; send the chat, then the prefilled text.
+      openApp(`whatsapp://send?phone=${digits}`);
+      setTimeout(
+        () =>
+          openApp(
+            `whatsapp://send?phone=${digits}&text=${encodeURIComponent(message)}`
+          ),
+        1500
+      );
+    } else {
+      openApp(`whatsapp://send?text=${encodeURIComponent(message)}`);
+    }
+    void clip.then((copied) =>
+      toast(
+        copied
+          ? "PDF downloaded and message copied. Attach the PDF in the parent's WhatsApp chat."
+          : "PDF downloaded and parent's chat opened. Attach the PDF in the chat.",
+        "success"
+      )
+    );
+    return;
+  }
 
   const chat = document.createElement("a");
   chat.href = phone
