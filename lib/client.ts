@@ -74,9 +74,11 @@ export async function sendPdfOnWhatsApp({
   countryCode?: string;
   message: string;
 }): Promise<void> {
-  const isWindows = /Windows/i.test(navigator.userAgent);
+  const ua = navigator.userAgent;
+  const isWindows = /Windows/i.test(ua);
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
   // Copied before the async fetch so the clipboard call still has user activation.
-  const clip = isWindows && navigator.clipboard
+  const clip = navigator.clipboard
     ? navigator.clipboard.writeText(message).then(() => true, () => false)
     : Promise.resolve(false);
 
@@ -90,22 +92,8 @@ export async function sendPdfOnWhatsApp({
     return;
   }
 
-  // Windows share sheet drops the recipient and message when sharing to WhatsApp Desktop.
-  if (
-    !isWindows &&
-    typeof navigator.share === "function" &&
-    typeof navigator.canShare === "function" &&
-    navigator.canShare({ files: [file] })
-  ) {
-    try {
-      await navigator.share({ files: [file], text: message, title: filename });
-      return;
-    } catch (err) {
-      if (err instanceof Error && err.name === "AbortError") return;
-    }
-  }
-
-  // wa.me cannot attach files, so download the PDF and open the parent's chat.
+  // Share sheets cannot target a parent's chat and wa.me cannot attach files,
+  // so download the PDF, copy the message, and open the parent's chat.
   const blobUrl = URL.createObjectURL(file);
   const download = document.createElement("a");
   download.href = blobUrl;
@@ -137,25 +125,28 @@ export async function sendPdfOnWhatsApp({
     } else {
       openApp(`whatsapp://send?text=${encodeURIComponent(message)}`);
     }
-    void clip.then((copied) =>
-      toast(
-        copied
-          ? "PDF downloaded and message copied. Attach the PDF in the parent's WhatsApp chat."
-          : "PDF downloaded and parent's chat opened. Attach the PDF in the chat.",
-        "success"
-      )
-    );
-    return;
+  } else if (isMobile) {
+    window.location.href = phone
+      ? waLink(phone, message, countryCode)
+      : `https://wa.me/?text=${encodeURIComponent(message)}`;
+  } else {
+    const chat = document.createElement("a");
+    chat.href = phone
+      ? waLink(phone, message, countryCode)
+      : `https://wa.me/?text=${encodeURIComponent(message)}`;
+    chat.target = "_blank";
+    chat.rel = "noopener noreferrer";
+    document.body.appendChild(chat);
+    chat.click();
+    chat.remove();
   }
 
-  const chat = document.createElement("a");
-  chat.href = phone
-    ? waLink(phone, message, countryCode)
-    : `https://wa.me/?text=${encodeURIComponent(message)}`;
-  chat.target = "_blank";
-  chat.rel = "noopener noreferrer";
-  document.body.appendChild(chat);
-  chat.click();
-  chat.remove();
-  toast("PDF downloaded. Attach it in the WhatsApp chat.", "success");
+  void clip.then((copied) =>
+    toast(
+      copied
+        ? "PDF downloaded and message copied. Attach the PDF in the parent's WhatsApp chat."
+        : "PDF downloaded and parent's chat opened. Attach the PDF in the chat.",
+      "success"
+    )
+  );
 }
