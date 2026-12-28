@@ -44,12 +44,15 @@ export default function SignInPage() {
     <div className="flex min-h-screen items-center justify-center bg-[var(--ui-bg)] px-4 py-10 text-slate-900">
       <div className="w-full max-w-[400px]">
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--ui-primary)] text-white">
-            <i className="fa-solid fa-school text-lg" />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.svg"
+            alt="Kilkari The Education Point logo"
+            className="h-16 w-16 rounded-xl object-contain"
+          />
           <div>
             <div className="text-lg font-bold tracking-tight text-slate-900">
-              Vidya<span className="text-[var(--ui-primary)]">Manage</span>
+              Kilkari The Education Point
             </div>
             <p className="mt-1 text-sm text-slate-500">
               School administration and financial overview.
@@ -149,7 +152,7 @@ export default function SignInPage() {
         </div>
 
         <p className="mt-6 text-center text-xs text-slate-400">
-          VidyaManage · School Management
+          Kilkari The Education Point · School Management
         </p>
       </div>
     </div>

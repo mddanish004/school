@@ -90,6 +90,7 @@ function billPrintHtml(data: BillResponse, settings: Settings) {
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; color: #1e293b; background: #fff; margin: 0; }
     .bill-card { max-width: 600px; margin: 0 auto; border: 1.5px solid #0284c7; border-radius: 8px; padding: 20px; }
     .header { text-align: center; border-bottom: 2px solid #0284c7; padding-bottom: 12px; margin-bottom: 14px; }
+    .logo { max-height: 48px; max-width: 160px; object-fit: contain; margin: 0 auto 6px; display: block; }
     .school-name { font-size: 18px; font-weight: 700; color: #0369a1; margin: 0; text-transform: uppercase; }
     .sub-title { font-size: 11px; color: #64748b; margin-top: 2px; }
     .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-top: 6px; text-transform: uppercase; }
@@ -104,7 +105,8 @@ function billPrintHtml(data: BillResponse, settings: Settings) {
   </style></head><body>
   <div class="bill-card">
     <div class="header">
-      <h1 class="school-name">${settings.school_name || "VidyaManage"}</h1>
+      <img class="logo" src="${settings.logo || "/logo.svg"}" alt="Logo">
+      <h1 class="school-name">${settings.school_name || "Kilkari The Education Point"}</h1>
       <div class="sub-title">${settings.address || ""}${settings.phone ? " · Phone: " + settings.phone : ""}</div>
       <div class="badge">Fee Bill / Payment Demand (Single Copy)</div>
     </div>
@@ -825,7 +827,7 @@ function BillModal({
       ", Total Outstanding Dues " +
       inr(data.total_outstanding) +
       ". Please deposit dues at the school office. " +
-      (settings.school_name || "VidyaManage")
+      (settings.school_name || "Kilkari The Education Point")
     : "";
 
   return (
@@ -868,16 +870,24 @@ function BillModal({
             {error && <span className="text-red-600">Failed: {error}</span>}
             {data && (
               <>
-                <div className="border-b border-slate-200 pb-2 mb-2">
-                  <div className="font-bold text-base text-slate-900">
-                    {settings.school_name || "VidyaManage"}
-                  </div>
-                  <div className="text-xs text-slate-600">
-                    {settings.address || ""}
-                    {settings.phone ? ` · Ph: ${settings.phone}` : ""}
-                  </div>
-                  <div className="inline-block mt-1 bg-blue-100 text-blue-800 font-semibold px-2 py-0.5 rounded text-[11px]">
-                    SINGLE COPY FEE BILL / REMINDER
+                <div className="border-b border-slate-200 pb-2 mb-2 flex items-start gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={settings.logo || "/logo.svg"}
+                    alt="Logo"
+                    className="h-10 w-10 object-contain rounded border border-slate-200 bg-white p-0.5"
+                  />
+                  <div>
+                    <div className="font-bold text-base text-slate-900">
+                      {settings.school_name || "Kilkari The Education Point"}
+                    </div>
+                    <div className="text-xs text-slate-600">
+                      {settings.address || ""}
+                      {settings.phone ? ` · Ph: ${settings.phone}` : ""}
+                    </div>
+                    <div className="inline-block mt-1 bg-blue-100 text-blue-800 font-semibold px-2 py-0.5 rounded text-[11px]">
+                      SINGLE COPY FEE BILL / REMINDER
+                    </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs text-slate-800 bg-white p-2.5 rounded border border-slate-200">
@@ -1031,21 +1041,15 @@ function ReceiptModal({
         <div className="p-5 space-y-3 text-sm text-slate-700" id="receipt-summary">
           <div className="border border-slate-200 rounded-lg p-4 bg-slate-50 space-y-3">
             <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
-              {settings.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={settings.logo}
-                  alt="Logo"
-                  className="h-10 w-10 object-contain rounded border border-slate-200 bg-white p-0.5"
-                />
-              ) : (
-                <div className="h-10 w-10 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                  <i className="fa-solid fa-school" />
-                </div>
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={settings.logo || "/logo.svg"}
+                alt="Logo"
+                className="h-10 w-10 object-contain rounded border border-slate-200 bg-white p-0.5"
+              />
               <div className="flex-1 min-w-0">
                 <div className="text-base font-bold text-slate-900 leading-snug">
-                  {settings.school_name || "VidyaManage"}
+                  {settings.school_name || "Kilkari The Education Point"}
                 </div>
                 <div className="text-xs text-slate-600 truncate">
                   {settings.address || ""}
@@ -1130,7 +1134,7 @@ function ReceiptModal({
                 </b>
               </span>
               <span className="text-slate-400 text-[10px]">
-                VidyaManage Digital Receipt
+                Kilkari The Education Point Digital Receipt
               </span>
             </div>
           </div>

@@ -37,5 +37,5 @@
  "whatsapp_template_receipt": "",
  "whatsapp_template_reminder": "आदरणीय अभिभावक,\n\nआपके बच्चे {{student_name}}, (कक्षा {{class}}) का ₹{{balance}} शुल्क बकाया है।\n\nभुगतान के विकल्प:\n\nनकद: विद्यालय कार्यालय में जमा करें।\n\nUPI: 9007681314@okbizaxis\n\nऑनलाइन भुगतान करने के बाद कृपया भुगतान की जानकारी (Transaction Details) विद्यालय कार्यालय के साथ साझा करें।\n\nआपके सहयोग के लिए धन्यवाद।\n\n{{school_name}}",
  "whatsapp_template_announcement": "",
- "logo_url": "/logo.png"
+ "logo_url": "/logo.svg"
 }

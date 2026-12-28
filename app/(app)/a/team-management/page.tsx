@@ -11,6 +11,7 @@ async function TeamData() {
       settings={data.settings}
       staff={data.staff}
       payments={data.payments}
+      staffAttendance={data.staffAttendance}
     />
   );
 }

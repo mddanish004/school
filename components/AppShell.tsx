@@ -15,14 +15,24 @@ const NAV_ITEMS = [
   { href: "/a/school-settings", label: "School Settings", icon: "fa-cog" },
 ];
 
-function isActive(pathname: string, href: string) {
+const ATTENDANCE_NAV_ITEMS = [
+  { href: "/a/attendance-entry", label: "Attendance Entry", icon: "fa-calendar-check" },
+  { href: "/a/team-management#attendance", label: "Staff Attendance", icon: "fa-user-check" },
+];
+
+function isActive(pathname: string, href: string, hash: string) {
   if (href === "/a/student-directory") {
     return (
       pathname === "/a/student-directory" ||
       pathname.startsWith("/a/student-details") ||
-      pathname.startsWith("/a/attendance-entry") ||
       pathname.startsWith("/a/import")
     );
+  }
+  if (href === "/a/team-management") {
+    return pathname === href && hash !== "#attendance";
+  }
+  if (href === "/a/team-management#attendance") {
+    return pathname === "/a/team-management" && hash === "#attendance";
   }
   return pathname === href;
 }
@@ -35,6 +45,7 @@ export default function AppShell({
   user: { name: string; email: string };
 }) {
   const pathname = usePathname() || "";
+  const [hash, setHash] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const initials =
@@ -74,6 +85,13 @@ export default function AppShell({
 
   useEffect(() => {
     setUserMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
   }, [pathname]);
 
   useEffect(() => {
@@ -119,11 +137,14 @@ export default function AppShell({
             <span className="sr-only">Toggle sidebar</span>
           </button>
           <Link href="/a/dashboard" className="ml-2 flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--ui-primary)] text-white">
-              <i className="fa-solid fa-school text-[15px]" />
-            </span>
-            <span className="text-[17px] font-bold tracking-tight text-slate-900">
-              Vidya<span className="text-[var(--ui-primary)]">Manage</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.svg"
+              alt=""
+              className="h-8 w-8 rounded-lg object-contain"
+            />
+            <span className="text-[13px] font-bold tracking-tight text-slate-900 sm:text-[17px]">
+              Kilkari The Education Point
             </span>
           </Link>
         </div>
@@ -215,7 +236,7 @@ export default function AppShell({
             </p>
             <ul className="space-y-1">
               {NAV_ITEMS.map((item) => {
-                const active = isActive(pathname, item.href);
+                const active = isActive(pathname, item.href, hash);
                 return (
                   <li key={item.href}>
                     <Link
@@ -239,6 +260,37 @@ export default function AppShell({
                 );
               })}
             </ul>
+            <div className="mt-4 border-t border-slate-100 pt-4">
+              <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
+                Attendance
+              </p>
+              <ul className="space-y-1">
+                {ATTENDANCE_NAV_ITEMS.map((item) => {
+                  const active = isActive(pathname, item.href, hash);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={closeOnMobile}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                          active
+                            ? "bg-[var(--ui-primary-soft)] font-semibold text-[var(--ui-primary)]"
+                            : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                        }`}
+                      >
+                        <i
+                          className={`fa-solid ${item.icon} w-4 text-center text-[13px] ${
+                            active ? "text-[var(--ui-primary)]" : "text-slate-400"
+                          }`}
+                        />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </nav>
           <div className="border-t border-slate-200 p-3">
             <button

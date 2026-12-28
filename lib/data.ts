@@ -14,6 +14,7 @@ import type {
   Payment,
   Settings,
   Staff,
+  StaffAttendanceRecord,
   StaffPayment,
   Student,
   StudentFinancial,
@@ -65,7 +66,7 @@ function defaultSettings(): Settings {
   return {
     id: 1,
     school_name: "Kilkari The Education Point",
-    logo: "/logo.png",
+    logo: "/logo.svg",
     address: "Bhutane, Muzaffarpur, Bihar",
     phone: "9354365087",
     email: "",
@@ -261,6 +262,21 @@ function mapStaffPayment(r: Record<string, unknown>): StaffPayment {
   };
 }
 
+function mapStaffAttendance(
+  r: Record<string, unknown>
+): StaffAttendanceRecord {
+  return {
+    id: str(r.id),
+    staff_id: str(r.staff_id),
+    staff_name: str(r.staff_name),
+    date: str(r.date),
+    status: str(r.status, "Present"),
+    remarks: str(r.remarks),
+    marked_by: str(r.marked_by),
+    created_at: toIso(r.created_at),
+  };
+}
+
 function mapAttendance(r: Record<string, unknown>): AttendanceRecord {
   return {
     id: str(r.id),
@@ -359,6 +375,13 @@ export async function getClasses(): Promise<ClassRow[]> {
 export async function getStaff(): Promise<Staff[]> {
   const rows = await sql`SELECT * FROM staff ORDER BY lower(name), name`;
   return rows.map((r) => mapStaff(r as Record<string, unknown>));
+}
+
+export async function getStaffAttendance(): Promise<StaffAttendanceRecord[]> {
+  const rows = await sql`
+    SELECT * FROM staff_attendance ORDER BY date DESC, created_at DESC
+  `;
+  return rows.map((r) => mapStaffAttendance(r as Record<string, unknown>));
 }
 
 export async function getStaffPayments(): Promise<StaffPayment[]> {
@@ -617,12 +640,13 @@ export async function getTimetableData() {
 }
 
 export async function getTeamData() {
-  const [settings, staff, payments] = await Promise.all([
+  const [settings, staff, payments, staffAttendance] = await Promise.all([
     getSettings(),
     getStaff(),
     getStaffPayments(),
+    getStaffAttendance(),
   ]);
-  return { settings, staff, payments };
+  return { settings, staff, payments, staffAttendance };
 }
 
 export async function getCommunicationsData() {

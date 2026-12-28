@@ -1,6 +1,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
 import { amt, dmy } from "./format";
 import type { Payment, Settings } from "./types";
+import { LOGO_PNG_BASE64 } from "./logo";
 
 function rupeeSafe(text: string): string {
   return String(text || "").replace(/₹/g, "Rs ");
@@ -33,18 +34,24 @@ export async function buildReceiptPdf(payment: Payment, settings: Settings): Pro
   const green = rgb(0.02, 0.35, 0.25);
   let y = 395;
   const margin = 28;
+  const logoSize = 44;
+  const logo = await doc.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
+  page.drawImage(logo, {
+    x: margin, y: y - logoSize, width: logoSize, height: logoSize,
+  });
+  const headerX = margin + logoSize + 10;
 
-  page.drawText(rupeeSafe(settings.school_name || "VidyaManage").toUpperCase(), {
-    x: margin, y, size: 16, font: bold, color: green,
+  page.drawText(rupeeSafe(settings.school_name || "Kilkari The Education Point").toUpperCase(), {
+    x: headerX, y, size: 16, font: bold, color: green,
   });
   y -= 16;
   const addr = [settings.address, settings.phone ? `Ph: ${settings.phone}` : "", settings.email ? `Email: ${settings.email}` : ""]
     .filter(Boolean).join(" | ");
-  page.drawText(rupeeSafe(addr).slice(0, 110), { x: margin, y, size: 8.5, font, color: muted });
+  page.drawText(rupeeSafe(addr).slice(0, 110), { x: headerX, y, size: 8.5, font, color: muted });
   y -= 12;
   const aff = [settings.affiliation_board ? `Board: ${settings.affiliation_board}` : "", settings.current_academic_year ? `Session: ${settings.current_academic_year}` : ""]
     .filter(Boolean).join(" | ");
-  if (aff) page.drawText(aff, { x: margin, y, size: 8.5, font, color: muted });
+  if (aff) page.drawText(aff, { x: headerX, y, size: 8.5, font, color: muted });
   y -= 18;
   page.drawLine({ start: { x: margin, y }, end: { x: 567, y }, thickness: 1.5, color: green });
   y -= 18;
@@ -123,14 +130,20 @@ export async function buildBillPdf(data: BillPdfData, settings: Settings): Promi
   const red = rgb(0.75, 0.12, 0.1);
   const margin = 28;
   let y = 395;
-  page.drawText(rupeeSafe(settings.school_name || "VidyaManage").toUpperCase(), {
-    x: margin, y, size: 15, font: bold, color: blue,
+  const logoSize = 44;
+  const logo = await doc.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
+  page.drawImage(logo, {
+    x: margin, y: y - logoSize, width: logoSize, height: logoSize,
+  });
+  const headerX = margin + logoSize + 10;
+  page.drawText(rupeeSafe(settings.school_name || "Kilkari The Education Point").toUpperCase(), {
+    x: headerX, y, size: 15, font: bold, color: blue,
   });
   y -= 15;
   const addr = [settings.address, settings.phone ? `Phone: ${settings.phone}` : ""].filter(Boolean).join(" | ");
-  page.drawText(rupeeSafe(addr).slice(0, 110), { x: margin, y, size: 8.5, font, color: muted });
+  page.drawText(rupeeSafe(addr).slice(0, 110), { x: headerX, y, size: 8.5, font, color: muted });
   y -= 13;
-  page.drawText("FEE BILL / PAYMENT DEMAND (SINGLE COPY)", { x: margin, y, size: 10, font: bold, color: blue });
+  page.drawText("FEE BILL / PAYMENT DEMAND (SINGLE COPY)", { x: headerX, y, size: 10, font: bold, color: blue });
   y -= 18;
   page.drawLine({ start: { x: margin, y }, end: { x: 567, y }, thickness: 1.5, color: blue });
   y -= 20;

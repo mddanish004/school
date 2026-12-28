@@ -227,6 +227,19 @@ const ddl = [
     created_at timestamptz NOT NULL DEFAULT now()
   )`,
   `CREATE INDEX IF NOT EXISTS salary_payments_staff_idx ON salary_payments (staff_id)`,
+  `CREATE TABLE IF NOT EXISTS staff_attendance (
+    id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    staff_id text NOT NULL REFERENCES staff(id) ON DELETE CASCADE,
+    staff_name text NOT NULL DEFAULT '',
+    date text NOT NULL,
+    status text NOT NULL DEFAULT 'Present',
+    remarks text NOT NULL DEFAULT '',
+    marked_by text NOT NULL DEFAULT '',
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (staff_id, date)
+  )`,
+  `CREATE INDEX IF NOT EXISTS staff_attendance_date_idx ON staff_attendance (date)`,
   `CREATE TABLE IF NOT EXISTS announcements (
     id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
     title text NOT NULL,
@@ -243,6 +256,7 @@ const ddl = [
 
 const tables = [
   "announcements",
+  "staff_attendance",
   "salary_payments",
   "staff",
   "subjects",

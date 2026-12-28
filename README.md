@@ -1,4 +1,4 @@
-# VidyaManage Clone
+# Kilkari The Education Point
 
 A full-stack school management app built with Next.js 16 and Neon Postgres. It includes:
 

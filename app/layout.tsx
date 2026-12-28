@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VidyaManage",
+  title: "Kilkari The Education Point",
   description: "School administration and financial overview",
+  icons: { icon: "/logo.svg" },
 };
 
 export default function RootLayout({

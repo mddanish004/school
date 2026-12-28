@@ -254,6 +254,17 @@ export type AttendanceRecord = {
   notified_date: string;
 };
 
+export type StaffAttendanceRecord = {
+  id: string;
+  staff_id: string;
+  staff_name: string;
+  date: string;
+  status: string;
+  remarks: string;
+  marked_by: string;
+  created_at?: string;
+};
+
 export type TimetableSlot = {
   id: string;
   class_name: string;

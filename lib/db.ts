@@ -8,7 +8,7 @@ if (!process.env.DATABASE_URL) {
 // fresh connection, so it is safe in serverless environments and local dev.
 export const sql = neon(
   process.env.DATABASE_URL ||
-    "postgresql://user:password@localhost:5432/vidyamanage"
+    "postgresql://user:password@localhost:5432/kilkari"
 );
 
 export function num(value: unknown, fallback = 0): number {

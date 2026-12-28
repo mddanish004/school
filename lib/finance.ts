@@ -380,9 +380,7 @@ export function receiptHtml(r: Payment, settings: Settings): string {
   const sVillage = r.address || "-";
   const sClass = r.class_name || "-";
   const sAdm = r.admission_number || r.roll_no || "-";
-  const logo = settings.logo
-    ? `<img src="${settings.logo}" style="max-height:48px;max-width:140px;object-fit:contain;margin-bottom:4px" alt="Logo"><br>`
-    : "";
+  const logo = `<img src="${settings.logo || "/logo.svg"}" style="max-height:48px;max-width:140px;object-fit:contain;margin-bottom:4px" alt="Logo"><br>`;
   const concessionRow =
     Number(r.concession) > 0
       ? `<tr><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#059669">Fee Concession / Waiver</td><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#059669">-Rs ${amt(
@@ -393,7 +391,7 @@ export function receiptHtml(r: Payment, settings: Settings): string {
   <style>@page{size:A5 landscape;margin:8mm}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:16px;color:#1e293b;background:#fff;margin:0}.card{max-width:650px;margin:0 auto;border:1.5px solid #059669;border-radius:10px;padding:20px}.header{text-align:center;border-bottom:2px solid #059669;padding-bottom:12px;margin-bottom:14px}.school-name{font-size:19px;font-weight:700;color:#065f46;margin:0;text-transform:uppercase;letter-spacing:.5px}.sub-title{font-size:12px;color:#475569;margin-top:2px}.badge{display:inline-block;background:#d1fae5;color:#065f46;font-weight:700;font-size:11px;padding:2px 10px;border-radius:9999px;margin-top:6px;border:1px solid #a7f3d0;text-transform:uppercase}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:14px}.meta-item{background:#f8fafc;padding:8px 12px;border-radius:6px;border:1px solid #e2e8f0}.meta-label{color:#64748b;font-size:10px;text-transform:uppercase;letter-spacing:.5px}.meta-val{font-weight:600;color:#0f172a;margin-top:2px}.table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px}.table th{background:#f1f5f9;text-align:left;padding:6px 10px;color:#475569;font-size:10px;text-transform:uppercase}.table td{padding:8px 10px;border-bottom:1px solid #e2e8f0}.tot-row td{font-weight:700;font-size:13px;background:#ecfdf5;color:#065f46;border-top:1.5px solid #10b981}.footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:10px;border-top:1px dashed #cbd5e1;font-size:11px;color:#64748b}.stamp{border:2px solid #16a34a;color:#16a34a;font-weight:700;text-transform:uppercase;padding:4px 12px;border-radius:6px;letter-spacing:1px;display:inline-block;font-size:12px}</style></head><body>
   <div class="card">
     <div class="header">${logo}
-      <h1 class="school-name">${settings.school_name || "VidyaManage"}</h1>
+      <h1 class="school-name">${settings.school_name || "Kilkari The Education Point"}</h1>
       ${settings.address ? `<div class="sub-title">${settings.address}</div>` : ""}
       <div class="sub-title" style="font-size:11px;color:#64748b">${
         settings.phone ? `Ph: ${settings.phone}` : ""

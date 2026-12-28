@@ -159,7 +159,7 @@ input[type="month"] {
   }
 }
 
-/* ===== Original VidyaManage UI primitives ===== */
+/* ===== Original school UI primitives ===== */
 
   :root {
     /* ==== App theme tokens ==== */
@@ -353,6 +353,7 @@ input[type="month"] {
   .ui-seg button.is-on.is-success { background: var(--ui-success); color: #fff; }
   .ui-seg button.is-on.is-warning { background: var(--ui-warning); color: #fff; }
   .ui-seg button.is-on.is-danger { background: var(--ui-danger); color: #fff; }
+  .ui-seg button.is-on.is-accent { background: var(--ui-accent); color: #fff; }
   .ui-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
   @media (max-width: 640px) {
     .ui-seg { display: flex; width: 100%; }

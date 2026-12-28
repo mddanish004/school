@@ -9,14 +9,17 @@ import {
   STAFF_ROLES,
   type Settings,
   type Staff,
+  type StaffAttendanceRecord,
   type StaffPayment,
 } from "@/lib/types";
 import { useModalA11y } from "@/lib/useModalA11y";
+import StaffAttendanceTab from "./StaffAttendanceTab";
 
 type Props = {
   settings: Settings;
   staff: Staff[];
   payments: StaffPayment[];
+  staffAttendance: StaffAttendanceRecord[];
 };
 
 const MODAL_STYLE: React.CSSProperties = {
@@ -35,9 +38,25 @@ export default function TeamManagementClient({
   settings,
   staff,
   payments,
+  staffAttendance,
 }: Props) {
   const router = useRouter();
-  const [tab, setTab] = useState<"directory" | "ledger" | "receipts">("directory");
+  const [tab, setTab] = useState<
+    "directory" | "ledger" | "receipts" | "attendance"
+  >("directory");
+
+  useEffect(() => {
+    function syncHashTab() {
+      const hash = window.location.hash;
+      if (hash === "#attendance") setTab("attendance");
+      else if (hash === "#ledger") setTab("ledger");
+      else if (hash === "#receipts") setTab("receipts");
+      else setTab("directory");
+    }
+    syncHashTab();
+    window.addEventListener("hashchange", syncHashTab);
+    return () => window.removeEventListener("hashchange", syncHashTab);
+  }, []);
 
   const [staffSearch, setStaffSearch] = useState("");
   const [staffRole, setStaffRole] = useState("");
@@ -61,6 +80,12 @@ export default function TeamManagementClient({
   const [openingModal, setOpeningModal] = useState<Staff | null>(null);
   const [editPayment, setEditPayment] = useState<StaffPayment | null>(null);
   const [slip, setSlip] = useState<StaffPayment | null>(null);
+
+  function selectTab(next: "directory" | "ledger" | "receipts" | "attendance") {
+    setTab(next);
+    window.history.replaceState(null, "", `#${next}`);
+    window.dispatchEvent(new Event("hashchange"));
+  }
 
   const filteredStaff = useMemo(() => {
     const q = staffSearch.toLowerCase().trim();
@@ -214,21 +239,27 @@ export default function TeamManagementClient({
         <div className="ui-tabs" data-ui-tabs="">
           <button
             className={`ui-tab ${tab === "directory" ? "is-active" : ""}`}
-            onClick={() => setTab("directory")}
+            onClick={() => selectTab("directory")}
           >
             <i className="fa-solid fa-users" /> Staff Directory
           </button>
           <button
             className={`ui-tab ${tab === "ledger" ? "is-active" : ""}`}
-            onClick={() => setTab("ledger")}
+            onClick={() => selectTab("ledger")}
           >
             <i className="fa-solid fa-book" /> Salary &amp; Dues Ledger
           </button>
           <button
             className={`ui-tab ${tab === "receipts" ? "is-active" : ""}`}
-            onClick={() => setTab("receipts")}
+            onClick={() => selectTab("receipts")}
           >
             <i className="fa-solid fa-receipt" /> Salary Receipts
+          </button>
+          <button
+            className={`ui-tab ${tab === "attendance" ? "is-active" : ""}`}
+            onClick={() => selectTab("attendance")}
+          >
+            <i className="fa-solid fa-calendar-check" /> Staff Attendance
           </button>
         </div>
 
@@ -761,6 +792,18 @@ export default function TeamManagementClient({
               </div>
             )}
           </div>
+        </div>
+
+        {/* TAB 4: STAFF ATTENDANCE */}
+        <div
+          data-tab-panel="attendance"
+          className={tab === "attendance" ? "" : "ui-hidden"}
+        >
+          <StaffAttendanceTab
+            key={staff.map((s) => s.id).join("|")}
+            staff={staff}
+            attendance={staffAttendance}
+          />
         </div>
       </div>
 
@@ -1704,6 +1747,12 @@ function SlipModal({
               className="text-center pb-4 border-b"
               style={{ borderColor: "var(--ui-line)" }}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={settings.logo || "/logo.svg"}
+                alt="Logo"
+                className="mx-auto mb-2 h-12 w-12 object-contain"
+              />
               <h2 className="text-xl font-bold tracking-tight">
                 {settings.school_name}
               </h2>
