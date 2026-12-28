@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
-import { todayISO } from "@/lib/format";
+import { dmy, todayISO } from "@/lib/format";
 
 export async function POST(request: Request) {
   try {
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const unitPrice = Number(body.unit_price) || 0;
     const qty = Math.max(1, parseInt(String(body.quantity || "1"), 10) || 1);
     const total = unitPrice * qty;
-    const period = String(body.period_label || "").trim() || todayISO();
+    const period = String(body.period_label || "").trim() || dmy(todayISO());
     if (!studentId) {
       return NextResponse.json({ status: "error", message: "Please select a student." }, { status: 400 });
     }

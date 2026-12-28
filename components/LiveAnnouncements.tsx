@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import type { SealedLiveQuery } from "@neon/realtime/client";
 import { useLiveQuery } from "@neon/realtime-react";
 import type { LiveAnnouncement } from "@/lib/realtime/types";
+import { dmy } from "@/lib/format";
 
 export default function LiveAnnouncements({
   sealedQuery,
@@ -58,7 +59,7 @@ export default function LiveAnnouncements({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-semibold text-slate-900">{a.title}</span>
                   <span className="text-xs text-slate-500">
-                    {[a.date, a.audience].filter(Boolean).join(" · ")}
+                    {[dmy(a.date), a.audience].filter(Boolean).join(" · ")}
                   </span>
                 </div>
                 <p className="mt-1 whitespace-pre-wrap text-xs text-slate-600">{a.message}</p>

@@ -286,7 +286,7 @@ export default function StudentDirectoryClient({
       const ws = XLSX.utils.json_to_sheet(rows);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Students");
-      XLSX.writeFile(wb, `students_${todayISO()}.xlsx`);
+      XLSX.writeFile(wb, `students_${dmy(todayISO()).replace(/\//g, "-")}.xlsx`);
     } catch {
       alert("Could not load the Excel library. Check your internet connection and try again.");
     }

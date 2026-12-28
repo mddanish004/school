@@ -71,7 +71,7 @@ export default function DefaultersTab({
       }));
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), "Defaulters");
-      XLSX.writeFile(wb, `defaulters_${todayISO()}.xlsx`);
+      XLSX.writeFile(wb, `defaulters_${dmy(todayISO()).replace(/\//g, "-")}.xlsx`);
     } catch {
       alert("Could not load the Excel library.");
     }

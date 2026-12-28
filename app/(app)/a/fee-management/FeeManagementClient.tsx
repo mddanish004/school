@@ -592,7 +592,7 @@ function PurchaseModal({
         student_id: studentId,
         item_category: category,
         item_name: itemName.trim(),
-        period_label: period.trim() || todayISO(),
+        period_label: period.trim() || dmy(todayISO()),
         unit_price: parseFloat(unitPrice) || 0,
         quantity: parseInt(qty, 10) || 1,
         total_amount: parseFloat(total),
