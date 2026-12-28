@@ -1,6 +1,6 @@
 "use client";
 
-import type { InputHTMLAttributes } from "react";
+import { useRef, type InputHTMLAttributes, type MouseEvent } from "react";
 import { dmy } from "@/lib/format";
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value"> & {
@@ -11,13 +11,27 @@ export default function DateInput({
   value = "",
   className = "",
   style,
+  onClick,
   ...props
 }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null);
   const iso = Array.isArray(value) ? value[0] || "" : String(value ?? "");
   const fullWidth =
     className.includes("w-full") ||
     className.includes("ui-input") ||
     className.includes("block");
+
+  function handleClick(e: MouseEvent<HTMLInputElement>) {
+    onClick?.(e);
+    const input = inputRef.current;
+    if (!input) return;
+    try {
+      input.showPicker();
+    } catch {
+      input.focus();
+    }
+  }
+
   return (
     <div
       className={`relative ${fullWidth ? "w-full" : "inline-block"}`}
@@ -34,8 +48,10 @@ export default function DateInput({
       />
       <input
         {...props}
+        ref={inputRef}
         type="date"
         value={iso}
+        onClick={handleClick}
         className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
       />
       <i
