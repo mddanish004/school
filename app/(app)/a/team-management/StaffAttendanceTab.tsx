@@ -9,6 +9,7 @@ import {
   type Staff,
   type StaffAttendanceRecord,
 } from "@/lib/types";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   staff: Staff[];
@@ -420,8 +421,7 @@ export default function StaffAttendanceTab({ staff, attendance }: Props) {
                 >
                   Date:
                 </label>
-                <input
-                  type="date"
+                <DateInput
                   className="ui-input"
                   id="fuzen-staff-att-date"
                   style={{ maxWidth: 170 }}

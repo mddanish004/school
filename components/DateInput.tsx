@@ -1,0 +1,47 @@
+"use client";
+
+import type { InputHTMLAttributes } from "react";
+import { dmy } from "@/lib/format";
+
+type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value"> & {
+  value?: string | number | readonly string[];
+};
+
+export default function DateInput({
+  value = "",
+  className = "",
+  style,
+  ...props
+}: Props) {
+  const iso = Array.isArray(value) ? value[0] || "" : String(value ?? "");
+  const fullWidth =
+    className.includes("w-full") ||
+    className.includes("ui-input") ||
+    className.includes("block");
+  return (
+    <div
+      className={`relative ${fullWidth ? "w-full" : "inline-block"}`}
+      style={style}
+    >
+      <input
+        type="text"
+        readOnly
+        tabIndex={-1}
+        aria-hidden="true"
+        value={dmy(iso)}
+        placeholder="DD/MM/YYYY"
+        className={`${className} pr-9`}
+      />
+      <input
+        {...props}
+        type="date"
+        value={iso}
+        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+      />
+      <i
+        className="fa-solid fa-calendar-days pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}

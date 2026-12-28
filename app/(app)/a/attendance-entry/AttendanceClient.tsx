@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { apiRequest, showLoading } from "@/lib/client";
 import { dmy, fillTemplate, todayISO, waLink } from "@/lib/format";
 import { SECTIONS, type Settings } from "@/lib/types";
+import DateInput from "@/components/DateInput";
 
 type RosterItem = {
   id: string;
@@ -205,8 +206,7 @@ export default function AttendanceClient({
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1" htmlFor="filter-date">
                 Date
               </label>
-              <input
-                type="date"
+              <DateInput
                 id="filter-date"
                 value={date}
                 max={todayISO()}

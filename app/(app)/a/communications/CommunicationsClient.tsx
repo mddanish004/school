@@ -6,6 +6,7 @@ import { apiRequest, showLoading } from "@/lib/client";
 import { dmy, fillTemplate, todayISO, waLink } from "@/lib/format";
 import { AUDIENCE_OPTIONS, type Announcement, type Settings } from "@/lib/types";
 import { useModalA11y } from "@/lib/useModalA11y";
+import DateInput from "@/components/DateInput";
 
 type ParentMini = {
   id: string;
@@ -185,8 +186,7 @@ export default function CommunicationsClient({
                   <label className="block text-sm font-medium text-slate-700 mb-2" htmlFor="communicationsclient-field-70">
                     Date
                   </label>
-                  <input id="communicationsclient-field-70"
-                    type="date"
+                  <DateInput id="communicationsclient-field-70"
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
@@ -304,8 +304,7 @@ export default function CommunicationsClient({
                         </td>
                         <td className="px-6 py-3 text-sm text-slate-700" data-field="date">
                           {editing ? (
-                            <input
-                              type="date"
+                            <DateInput
                               value={editData!.date}
                               onChange={(e) =>
                                 setEditData({ ...editData!, date: e.target.value })

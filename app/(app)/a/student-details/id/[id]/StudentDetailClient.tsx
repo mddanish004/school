@@ -31,6 +31,7 @@ import type {
   StudentFinancial,
   TimetableSlot,
 } from "@/lib/types";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   settings: Settings;
@@ -666,8 +667,7 @@ export default function StudentDetailClient({
                 <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="studentdetailclient-field-105">
                   Date of Birth
                 </label>
-                <input id="studentdetailclient-field-105"
-                  type="date"
+                <DateInput id="studentdetailclient-field-105"
                   value={form.date_of_birth}
                   onChange={(e) => updateForm("date_of_birth", e.target.value)}
                   className={inputClass}

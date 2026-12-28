@@ -34,6 +34,7 @@ import DuesTab from "./DuesTab";
 import CollectTab from "./CollectTab";
 import DefaultersTab from "./DefaultersTab";
 import ReportsTab from "./ReportsTab";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   settings: Settings;
@@ -405,8 +406,7 @@ function CollectModal({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="modal-date">Date</label>
-              <input
-                type="date"
+              <DateInput
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 id="modal-date"

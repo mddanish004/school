@@ -13,6 +13,7 @@ import {
   todayISO,
 } from "@/lib/format";
 import type { Payment, Settings } from "@/lib/types";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   report: FeeReport;
@@ -257,8 +258,7 @@ export default function ReportsTab({
           <p className="text-xs text-slate-500 mb-2">
             Opens a printable list of the day&apos;s receipts.
           </p>
-          <input
-            type="date"
+          <DateInput
             id="daily-sheet-date"
             value={sheetDate}
             onChange={(e) => setSheetDate(e.target.value)}

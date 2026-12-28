@@ -10,6 +10,7 @@ import {
   type FeeType,
   type StudentFinancial,
 } from "@/lib/types";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   financials: StudentFinancial[];
@@ -367,8 +368,7 @@ export default function DuesTab({
                   <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="duestab-field-1">
                     Due Date
                   </label>
-                  <input id="duestab-field-1"
-                    type="date"
+                  <DateInput id="duestab-field-1"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
                     className={inputClass}

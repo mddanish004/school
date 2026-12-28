@@ -14,6 +14,7 @@ import {
 } from "@/lib/format";
 import { LEVELS, SECTIONS, type Settings, type StudentFinancial } from "@/lib/types";
 import { useModalA11y } from "@/lib/useModalA11y";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   settings: Settings;
@@ -724,8 +725,7 @@ export default function StudentDirectoryClient({
                     <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="studentdirectoryclient-field-88">
                       Date of Birth
                     </label>
-                    <input id="studentdirectoryclient-field-88"
-                      type="date"
+                    <DateInput id="studentdirectoryclient-field-88"
                       name="date_of_birth"
                       value={form.date_of_birth}
                       onChange={(e) => update("date_of_birth", e.target.value)}
@@ -824,8 +824,7 @@ export default function StudentDirectoryClient({
                     <label className="block text-sm font-medium text-slate-700 mb-1" htmlFor="studentdirectoryclient-field-80">
                       Admission Date
                     </label>
-                    <input id="studentdirectoryclient-field-80"
-                      type="date"
+                    <DateInput id="studentdirectoryclient-field-80"
                       name="admission_date"
                       value={form.admission_date}
                       onChange={(e) => update("admission_date", e.target.value)}

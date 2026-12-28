@@ -14,6 +14,7 @@ import {
 } from "@/lib/types";
 import { useModalA11y } from "@/lib/useModalA11y";
 import StaffAttendanceTab from "./StaffAttendanceTab";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   settings: Settings;
@@ -1076,8 +1077,7 @@ function StaffModal({
               )}
               {field(
                 "Joining Date",
-                <input
-                  type="date"
+                <DateInput
                   className="ui-input"
                   value={form.joining_date}
                   onChange={(e) => update("joining_date", e.target.value)}
@@ -1312,8 +1312,7 @@ function PaymentModal({
                 <label className="ui-label" htmlFor="teammanagementclient-field-55">
                   Payment Date<span className="ui-req">*</span>
                 </label>
-                <input id="teammanagementclient-field-55"
-                  type="date"
+                <DateInput id="teammanagementclient-field-55"
                   className="ui-input"
                   required
                   value={date}
@@ -1467,8 +1466,7 @@ function OpeningPaymentModal({
                 <label className="ui-label" htmlFor="teammanagementclient-field-49">
                   Payment Date<span className="ui-req">*</span>
                 </label>
-                <input id="teammanagementclient-field-49"
-                  type="date"
+                <DateInput id="teammanagementclient-field-49"
                   className="ui-input"
                   required
                   value={date}
@@ -1628,8 +1626,7 @@ function EditPaymentModal({
                 <label className="ui-label" htmlFor="teammanagementclient-field-42">
                   Payment Date<span className="ui-req">*</span>
                 </label>
-                <input id="teammanagementclient-field-42"
-                  type="date"
+                <DateInput id="teammanagementclient-field-42"
                   className="ui-input"
                   required
                   value={date}
